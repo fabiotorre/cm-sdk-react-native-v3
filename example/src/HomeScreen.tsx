@@ -36,7 +36,9 @@ const HomeScreen: React.FC = () => {
       });
 
       await CmSdkReactNativeV3.checkWithServerAndOpenIfNecessary();
-      console.log('CMPManager initialized and open consent layer opened if necessary');
+      console.log(
+        'CMPManager initialized and open consent layer opened if necessary'
+      );
     } catch (error) {
       console.error('Error initializing consent:', error);
     } finally {
@@ -65,159 +67,182 @@ const HomeScreen: React.FC = () => {
   const buttons = [
     {
       title: 'Has User Choice?',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.hasUserChoice,
-        (result) => `Has User Choice: ${result}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.hasUserChoice,
+          (result) => `Has User Choice: ${result}`
+        ),
     },
     {
       title: 'Get CMP String',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.exportCMPInfo,
-        (result) => `CMP String: ${result}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.exportCMPInfo,
+          (result) => `CMP String: ${result}`
+        ),
     },
     {
       title: 'Get All Purposes',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.getAllPurposesIDs,
-        (result) => `All Purposes: ${result.join(', ')}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.getAllPurposesIDs,
+          (result) => `All Purposes: ${result.join(', ')}`
+        ),
     },
     {
       title: 'Has Purpose ID c53?',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.hasPurposeConsent('c53'),
-        (result) => `Has Purpose: ${result}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          () => CmSdkReactNativeV3.hasPurposeConsent('c53'),
+          (result) => `Has Purpose: ${result}`
+        ),
     },
     {
       title: 'Get Enabled Purposes',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.getEnabledPurposesIDs,
-        (result) => `Enabled Purposes: ${result.join(', ')}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.getEnabledPurposesIDs,
+          (result) => `Enabled Purposes: ${result.join(', ')}`
+        ),
     },
     {
       title: 'Get Disabled Purposes',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.getDisabledPurposesIDs,
-        (result) => `Disabled Purposes: ${result.join(', ')}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.getDisabledPurposesIDs,
+          (result) => `Disabled Purposes: ${result.join(', ')}`
+        ),
     },
     {
       title: 'Enable Purposes c52 and c53',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.acceptPurposes(['c52', 'c53'], true),
-        () => 'Purposes enabled'
-      ),
+      onPress: () =>
+        handleApiCall(
+          () => CmSdkReactNativeV3.acceptPurposes(['c52', 'c53'], true),
+          () => 'Purposes enabled'
+        ),
     },
     {
       title: 'Disable Purposes c52 and c53',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.rejectPurposes(['c52', 'c53'], true),
-        () => 'Purposes disabled'
-      ),
+      onPress: () =>
+        handleApiCall(
+          () => CmSdkReactNativeV3.rejectPurposes(['c52', 'c53'], true),
+          () => 'Purposes disabled'
+        ),
     },
     {
       title: 'Get All Vendors',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.getAllVendorsIDs,
-        (result) => `All Vendors: ${result.join(', ')}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.getAllVendorsIDs,
+          (result) => `All Vendors: ${result.join(', ')}`
+        ),
     },
     {
       title: 'Has Vendor ID s2789?',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.hasVendorConsent('s2789'),
-        (result) => `Has Vendor: ${result}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          () => CmSdkReactNativeV3.hasVendorConsent('s2789'),
+          (result) => `Has Vendor: ${result}`
+        ),
     },
     {
       title: 'Get Enabled Vendors',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.getEnabledVendorsIDs,
-        (result) => `Enabled Vendors: ${result.join(', ')}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.getEnabledVendorsIDs,
+          (result) => `Enabled Vendors: ${result.join(', ')}`
+        ),
     },
     {
       title: 'Get Disabled Vendors',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.getDisabledVendorsIDs,
-        (result) => `Disabled Vendors: ${result.join(', ')}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.getDisabledVendorsIDs,
+          (result) => `Disabled Vendors: ${result.join(', ')}`
+        ),
     },
     {
       title: 'Enable Vendors s2790 and s2791',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.acceptVendors(['s2790', 's2791']),
-        () => 'Vendors Enabled'
-      ),
+      onPress: () =>
+        handleApiCall(
+          () => CmSdkReactNativeV3.acceptVendors(['s2790', 's2791']),
+          () => 'Vendors Enabled'
+        ),
     },
     {
       title: 'Disable Vendors s2790 and s2791',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.rejectVendors(['s2790', 's2791']),
-        () => 'Vendors Disabled'
-      ),
+      onPress: () =>
+        handleApiCall(
+          () => CmSdkReactNativeV3.rejectVendors(['s2790', 's2791']),
+          () => 'Vendors Disabled'
+        ),
     },
     {
       title: 'Reject All',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.rejectAll,
-        () => 'All consents rejected'
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.rejectAll,
+          () => 'All consents rejected'
+        ),
     },
     {
       title: 'Accept All',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.acceptAll,
-        () => 'All consents accepted'
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.acceptAll,
+          () => 'All consents accepted'
+        ),
     },
     {
       title: 'Check and Open Consent Layer',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.checkWithServerAndOpenIfNecessary,
-        () => 'Check and Open Consent Layer operation done successfully'
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.checkWithServerAndOpenIfNecessary,
+          () => 'Check and Open Consent Layer operation done successfully'
+        ),
     },
     {
       title: 'Check Consent Required',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.checkIfConsentIsRequired,
-        (result) => `Needs Consent: ${result}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.checkIfConsentIsRequired,
+          (result) => `Needs Consent: ${result}`
+        ),
     },
     {
       title: 'Open Consent Layer',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.openConsentLayer,
-        () => 'Consent Layer opened successfully'
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.openConsentLayer,
+          () => 'Consent Layer opened successfully'
+        ),
     },
     {
       title: 'Import CMP String',
-      onPress: () => handleApiCall(
-        () => CmSdkReactNativeV3.importCMPInfo(
-          'Q1FERkg3QVFERkg3QUFmR01CSVRCQkVnQUFBQUFBQUFBQWlnQUFBQUFBQUEjXzUxXzUyXzUzXzU0XzU1XzU2XyNfczI3ODlfczI3OTBfczI3OTFfczI2OTdfczk3MV9VXyMxLS0tIw'
+      onPress: () =>
+        handleApiCall(
+          () =>
+            CmSdkReactNativeV3.importCMPInfo(
+              'Q1FERkg3QVFERkg3QUFmR01CSVRCQkVnQUFBQUFBQUFBQWlnQUFBQUFBQUEjXzUxXzUyXzUzXzU0XzU1XzU2XyNfczI3ODlfczI3OTBfczI3OTFfczI2OTdfczk3MV9VXyMxLS0tIw'
+            ),
+          () => 'New consent string imported successfully'
         ),
-        () => 'New consent string imported successfully'
-      ),
     },
     {
       title: 'Reset all CMP Info',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.resetConsentManagementData,
-        () => 'All consents reset'
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.resetConsentManagementData,
+          () => 'All consents reset'
+        ),
     },
     {
       title: 'Request ATT Authorization',
-      onPress: () => handleApiCall(
-        CmSdkReactNativeV3.requestATTAuthorization,
-        (status) => `ATT Status: ${status}`
-      ),
+      onPress: () =>
+        handleApiCall(
+          CmSdkReactNativeV3.requestATTAuthorization,
+          (status) => `ATT Status: ${status}`
+        ),
     },
   ];
 
